@@ -11,7 +11,7 @@ more about both the spec and the framework at http://swagger.io.
 This sample is based on [swagger-inflector](https://github.com/swagger-api/swagger-inflector), and provides an example of swagger / OpenAPI 3 petstore.
 
 ### To run (with Maven)
-To run the server, run this task:
+To run the server, help run this task:
 
 ```
 mvn package jetty:run
