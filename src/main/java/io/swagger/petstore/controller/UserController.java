@@ -19,6 +19,7 @@ package io.swagger.petstore.controller;
 import io.swagger.oas.inflector.models.RequestContext;
 import io.swagger.oas.inflector.models.ResponseContext;
 import io.swagger.petstore.data.UserData;
+import io.swagger.petstore.i18n.Messages;
 import io.swagger.petstore.model.User;
 import io.swagger.petstore.utils.Util;
 import org.apache.commons.lang3.RandomUtils;
@@ -35,7 +36,7 @@ public class UserController {
         if (user == null) {
             return new ResponseContext()
                     .status(Response.Status.BAD_REQUEST)
-                    .entity("No User provided. Try again?");
+                    .entity(Messages.get("error.no.user.provided"));
         }
 
         userData.addUser(user);
@@ -55,12 +56,12 @@ public class UserController {
         if (username == null) {
             return new ResponseContext()
                     .status(Response.Status.BAD_REQUEST)
-                    .entity("No username provided. Try again?");
+                    .entity(Messages.get("error.no.username.provided"));
         }
 
         final User user = userData.findUserByName(username);
         if (user == null) {
-            return new ResponseContext().status(Response.Status.NOT_FOUND).entity("User not found");
+            return new ResponseContext().status(Response.Status.NOT_FOUND).entity(Messages.get("user.not.found"));
         }
 
         return new ResponseContext()
@@ -72,7 +73,7 @@ public class UserController {
         if (users == null || users.length == 0) {
             return new ResponseContext()
                     .status(Response.Status.BAD_REQUEST)
-                    .entity("No User provided. Try again?");
+                    .entity(Messages.get("error.no.user.provided"));
         }
 
         for (final User user : users) {
@@ -88,7 +89,7 @@ public class UserController {
         if (users == null || users.length == 0) {
             return new ResponseContext()
                     .status(Response.Status.BAD_REQUEST)
-                    .entity("No User provided. Try again?");
+                    .entity(Messages.get("error.no.user.provided"));
         }
 
         for (final User user : users) {
@@ -106,13 +107,13 @@ public class UserController {
                 .contentType(Util.getMediaType(request))
                 .header("X-Rate-Limit", String.valueOf(5000))
                 .header("X-Expires-After", date.toString())
-                .entity("Logged in user session: " + RandomUtils.nextLong());
+                .entity(Messages.get("user.logged.in.session", RandomUtils.nextLong()));
     }
 
     public ResponseContext logoutUser(final RequestContext request) {
         return new ResponseContext()
                 .contentType(Util.getMediaType(request))
-                .entity("User logged out");
+                .entity(Messages.get("user.logged.out"));
 
     }
 
@@ -120,7 +121,7 @@ public class UserController {
         if (username == null) {
             return new ResponseContext()
                     .status(Response.Status.BAD_REQUEST)
-                    .entity("No username provided. Try again?");
+                    .entity(Messages.get("error.no.username.provided"));
         }
 
         userData.deleteUser(username);
@@ -132,7 +133,7 @@ public class UserController {
                     .contentType(Util.getMediaType(request))
                     .entity(user);
         } else {
-            return new ResponseContext().status(Response.Status.NOT_MODIFIED).entity("User couldn't be deleted.");
+            return new ResponseContext().status(Response.Status.NOT_MODIFIED).entity(Messages.get("user.could.not.delete"));
         }
     }
 
@@ -140,19 +141,19 @@ public class UserController {
         if (username == null) {
             return new ResponseContext()
                     .status(Response.Status.BAD_REQUEST)
-                    .entity("No Username provided. Try again?");
+                    .entity(Messages.get("error.no.username.provided"));
         }
 
         if (user == null) {
             return new ResponseContext()
                     .status(Response.Status.BAD_REQUEST)
-                    .entity("No User provided. Try again?");
+                    .entity(Messages.get("error.no.user.provided"));
         }
 
         final User existingUser = userData.findUserByName(username);
 
         if (existingUser == null) {
-            return new ResponseContext().status(Response.Status.NOT_FOUND).entity("User not found");
+            return new ResponseContext().status(Response.Status.NOT_FOUND).entity(Messages.get("user.not.found"));
         }
 
         userData.deleteUser(existingUser.getUsername());

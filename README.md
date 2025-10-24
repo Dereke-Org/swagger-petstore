@@ -10,6 +10,14 @@ more about both the spec and the framework at http://swagger.io.
 
 This sample is based on [swagger-inflector](https://github.com/swagger-api/swagger-inflector), and provides an example of swagger / OpenAPI 3 petstore.
 
+## Internationalization (i18n)
+This project supports internationalization. All user-facing strings are externalized to resource bundles, making it easy to add support for multiple languages.
+
+- **Quick Start**: See [I18N_QUICKSTART.md](I18N_QUICKSTART.md) for developer guide
+- **Full Documentation**: See [I18N.md](I18N.md) for comprehensive i18n documentation
+- **Supported Languages**: English (default), Spanish (example translation included)
+- **Add New Language**: Simply create a `Messages_<locale>.properties` file in `src/main/resources/`
+
 ### To run (with Maven)
 To run the server, help run this task:
 

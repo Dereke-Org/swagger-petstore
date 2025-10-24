@@ -19,6 +19,7 @@ package io.swagger.petstore.controller;
 import io.swagger.oas.inflector.models.RequestContext;
 import io.swagger.oas.inflector.models.ResponseContext;
 import io.swagger.petstore.data.OrderData;
+import io.swagger.petstore.i18n.Messages;
 import io.swagger.petstore.model.Order;
 import io.swagger.petstore.utils.Util;
 import org.joda.time.DateTime;
@@ -41,7 +42,7 @@ public class OrderController {
         if (orderId == null) {
             return new ResponseContext()
                     .status(Response.Status.BAD_REQUEST)
-                    .entity("No orderId provided. Try again?");
+                    .entity(Messages.get("error.no.orderid.provided"));
         }
 
         final Order order = orderData.getOrderById(orderId);
@@ -52,14 +53,14 @@ public class OrderController {
                     .entity(order);
         }
 
-        return new ResponseContext().status(Response.Status.NOT_FOUND).entity("Order not found");
+        return new ResponseContext().status(Response.Status.NOT_FOUND).entity(Messages.get("order.not.found"));
     }
 
     public ResponseContext placeOrder(final RequestContext request, final Order order) {
         if (order == null) {
             return new ResponseContext()
                     .status(Response.Status.BAD_REQUEST)
-                    .entity("No Order provided. Try again?");
+                    .entity(Messages.get("error.no.order.provided"));
         }
 
         orderData.addOrder(order);
@@ -78,7 +79,7 @@ public class OrderController {
         if (orderId == null) {
             return new ResponseContext()
                     .status(Response.Status.BAD_REQUEST)
-                    .entity("No orderId provided. Try again?");
+                    .entity(Messages.get("error.no.orderid.provided"));
         }
 
         orderData.deleteOrderById(orderId);
@@ -90,7 +91,7 @@ public class OrderController {
                     .contentType(Util.getMediaType(request))
                     .entity(order);
         } else {
-            return new ResponseContext().status(Response.Status.NOT_MODIFIED).entity("Order couldn't be deleted.");
+            return new ResponseContext().status(Response.Status.NOT_MODIFIED).entity(Messages.get("order.could.not.delete"));
         }
     }
 }

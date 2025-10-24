@@ -19,6 +19,7 @@ package io.swagger.petstore.controller;
 import io.swagger.oas.inflector.models.RequestContext;
 import io.swagger.oas.inflector.models.ResponseContext;
 import io.swagger.petstore.data.PetData;
+import io.swagger.petstore.i18n.Messages;
 import io.swagger.petstore.model.Category;
 import io.swagger.petstore.model.Pet;
 import io.swagger.petstore.model.Tag;
@@ -52,14 +53,14 @@ public class PetController {
             notifier.notify(new RuntimeException("No status provided"));
             return new ResponseContext()
                     .status(Response.Status.BAD_REQUEST)
-                    .entity("No status provided. Try again?");
+                    .entity(Messages.get("error.no.status.provided"));
         }
 
         final List<Pet> petByStatus = petData.findPetByStatus(status);
 
         if (petByStatus == null) {
             notifier.notify(new RuntimeException("Pets not found"));
-            return new ResponseContext().status(Response.Status.NOT_FOUND).entity("Pets not found");
+            return new ResponseContext().status(Response.Status.NOT_FOUND).entity(Messages.get("pets.not.found"));
         }
 
         notifier.notify(new RuntimeException("Pets not found"));
@@ -73,7 +74,7 @@ public class PetController {
             notifier.notify(new RuntimeException("No petId provided"));
             return new ResponseContext()
                     .status(Response.Status.BAD_REQUEST)
-                    .entity("No petId provided. Try again?");
+                    .entity(Messages.get("error.no.petid.provided"));
         }
 
         final Pet pet = petData.getPetById(petId);
@@ -85,7 +86,7 @@ public class PetController {
         }
 
         notifier.notify(new RuntimeException("Pets not found"));
-        return new ResponseContext().status(Response.Status.NOT_FOUND).entity("Pet not found");
+        return new ResponseContext().status(Response.Status.NOT_FOUND).entity(Messages.get("pet.not.found"));
     }
 
     public ResponseContext updatePetWithForm(final RequestContext request, final Long petId, final String name, final String status) {
@@ -93,14 +94,14 @@ public class PetController {
             notifier.notify(new RuntimeException("No petId provided"));
             return new ResponseContext()
                     .status(Response.Status.BAD_REQUEST)
-                    .entity("No Pet provided. Try again?");
+                    .entity(Messages.get("error.no.pet.provided"));
         }
 
         if (name == null) {
             notifier.notify(new RuntimeException("No name provided"));
             return new ResponseContext()
                     .status(Response.Status.BAD_REQUEST)
-                    .entity("No Name provided. Try again?");
+                    .entity(Messages.get("error.no.name.provided"));
         }
 
         final MediaType outputType = Util.getMediaType(request);
@@ -108,7 +109,7 @@ public class PetController {
 
         if (existingPet == null) {
             notifier.notify(new RuntimeException("No pet provided"));
-            return new ResponseContext().status(Response.Status.NOT_FOUND).entity("Pet not found");
+            return new ResponseContext().status(Response.Status.NOT_FOUND).entity(Messages.get("pet.not.found"));
         }
 
         petData.deletePetById(existingPet.getId());
@@ -126,7 +127,7 @@ public class PetController {
             notifier.notify(new RuntimeException("No petId provided"));
             return new ResponseContext()
                     .status(Response.Status.BAD_REQUEST)
-                    .entity("No petId provided. Try again?");
+                    .entity(Messages.get("error.no.petid.provided"));
         }
 
         petData.deletePetById(petId);
@@ -138,10 +139,10 @@ public class PetController {
         if (null == pet) {
             return new ResponseContext()
                     .contentType(outputType)
-                    .entity("Pet deleted");
+                    .entity(Messages.get("pet.deleted"));
         } else {
             notifier.notify(new RuntimeException("Pet couldn't be deleted"));
-            return new ResponseContext().status(Response.Status.NOT_MODIFIED).entity("Pet couldn't be deleted.");
+            return new ResponseContext().status(Response.Status.NOT_MODIFIED).entity(Messages.get("pet.could.not.delete"));
         }
 
     }
@@ -151,18 +152,18 @@ public class PetController {
             notifier.notify(new RuntimeException("No petId provided"));
             return new ResponseContext()
                     .status(Response.Status.BAD_REQUEST)
-                    .entity("No petId provided. Try again?");
+                    .entity(Messages.get("error.no.petid.provided"));
         }
 
         if (file == null) {
             notifier.notify(new RuntimeException("No file provided"));
-            return new ResponseContext().status(Response.Status.BAD_REQUEST).entity("No file uploaded");
+            return new ResponseContext().status(Response.Status.BAD_REQUEST).entity(Messages.get("error.no.file.uploaded"));
         }
 
         final Pet existingPet = petData.getPetById(petId);
         if (existingPet == null) {
             notifier.notify(new RuntimeException("No pet provided"));
-            return new ResponseContext().status(Response.Status.NOT_FOUND).entity("Pet not found");
+            return new ResponseContext().status(Response.Status.NOT_FOUND).entity(Messages.get("pet.not.found"));
         }
 
         existingPet.getPhotoUrls().add(file.getAbsolutePath());
@@ -177,7 +178,7 @@ public class PetController {
                     .entity(pet);
         } else {
             notifier.notify(new RuntimeException("Pet couldn't be updated"));
-            return new ResponseContext().status(Response.Status.NOT_MODIFIED).entity("Pet couldn't be updated.");
+            return new ResponseContext().status(Response.Status.NOT_MODIFIED).entity(Messages.get("pet.could.not.update"));
         }
     }
 
@@ -186,7 +187,7 @@ public class PetController {
             notifier.notify(new RuntimeException("No pet provided"));
             return new ResponseContext()
                     .status(Response.Status.BAD_REQUEST)
-                    .entity("No Pet provided. Try again?");
+                    .entity(Messages.get("error.no.pet.provided"));
         }
 
         petData.addPet(pet);
@@ -207,13 +208,13 @@ public class PetController {
             notifier.notify(new RuntimeException("No pet provided"));
             return new ResponseContext()
                     .status(Response.Status.BAD_REQUEST)
-                    .entity("No Pet provided. Try again?");
+                    .entity(Messages.get("error.no.pet.provided"));
         }
 
         final Pet existingPet = petData.getPetById(pet.getId());
         if (existingPet == null) {
             notifier.notify(new RuntimeException("No pet provided"));
-            return new ResponseContext().status(Response.Status.NOT_FOUND).entity("Pet not found");
+            return new ResponseContext().status(Response.Status.NOT_FOUND).entity(Messages.get("pet.not.found"));
         }
 
         petData.deletePetById(existingPet.getId());
@@ -235,7 +236,7 @@ public class PetController {
             notifier.notify(new RuntimeException("No tags provided"));
             return new ResponseContext()
                     .status(Response.Status.BAD_REQUEST)
-                    .entity("No tags provided. Try again?");
+                    .entity(Messages.get("error.no.tags.provided"));
         }
 
         final List<Pet> petByTags = petData.findPetByTags(tags);
