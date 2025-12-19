@@ -3,7 +3,7 @@ modelPackage:  io.swagger.petstore.model
 swaggerUrl: openapi.yaml
 
 exposedSpecOptions:
-  useOriginalNotParsed: true
+	useOriginalNotParsed: true
 
 entityProcessors:
 - json

@@ -34,216 +34,216 @@ import java.util.List;
 @javax.annotation.Generated(value = "class io.swagger.codegen.languages.JavaInflectorServerCodegen", date = "2017-04-08T15:48:56.501Z")
 public class PetController {
 
-    private static PetData petData = new PetData();
-    private Notifier notifier = new NullNotifier();
+	private static PetData petData = new PetData();
+	private Notifier notifier = new NullNotifier();
 
-    public PetController() {
-        if (System.getenv("notifierClass") != null) {
-            try {
-                notifier = (Notifier) this.getClass().forName(System.getenv("notifierClass")).newInstance();
-            } catch (Exception e) {
-                //
-            }
-        }
-    }
+	public PetController() {
+		if (System.getenv("notifierClass") != null) {
+			try {
+				notifier = (Notifier) this.getClass().forName(System.getenv("notifierClass")).newInstance();
+			} catch (Exception e) {
+				//
+			}
+		}
+	}
 
-    public ResponseContext findPetsByStatus(final RequestContext request, final String status) {
-        if (status == null) {
-            notifier.notify(new RuntimeException("No status provided"));
-            return new ResponseContext()
-                    .status(Response.Status.BAD_REQUEST)
-                    .entity("No status provided. Try again?");
-        }
+	public ResponseContext findPetsByStatus(final RequestContext request, final String status) {
+		if (status == null) {
+			notifier.notify(new RuntimeException("No status provided"));
+			return new ResponseContext()
+					.status(Response.Status.BAD_REQUEST)
+					.entity("No status provided. Try again?");
+		}
 
-        final List<Pet> petByStatus = petData.findPetByStatus(status);
+		final List<Pet> petByStatus = petData.findPetByStatus(status);
 
-        if (petByStatus == null) {
-            notifier.notify(new RuntimeException("Pets not found"));
-            return new ResponseContext().status(Response.Status.NOT_FOUND).entity("Pets not found");
-        }
+		if (petByStatus == null) {
+			notifier.notify(new RuntimeException("Pets not found"));
+			return new ResponseContext().status(Response.Status.NOT_FOUND).entity("Pets not found");
+		}
 
-        notifier.notify(new RuntimeException("Pets not found"));
-        return new ResponseContext()
-                .contentType(Util.getMediaType(request))
-                .entity(petByStatus);
-    }
+		notifier.notify(new RuntimeException("Pets not found"));
+		return new ResponseContext()
+				.contentType(Util.getMediaType(request))
+				.entity(petByStatus);
+	}
 
-    public ResponseContext getPetById(final RequestContext request, final Long petId) {
-        if (petId == null) {
-            notifier.notify(new RuntimeException("No petId provided"));
-            return new ResponseContext()
-                    .status(Response.Status.BAD_REQUEST)
-                    .entity("No petId provided. Try again?");
-        }
+	public ResponseContext getPetById(final RequestContext request, final Long petId) {
+		if (petId == null) {
+			notifier.notify(new RuntimeException("No petId provided"));
+			return new ResponseContext()
+					.status(Response.Status.BAD_REQUEST)
+					.entity("No petId provided. Try again?");
+		}
 
-        final Pet pet = petData.getPetById(petId);
+		final Pet pet = petData.getPetById(petId);
 
-        if (pet != null) {
-            return new ResponseContext()
-                    .contentType(Util.getMediaType(request))
-                    .entity(pet);
-        }
+		if (pet != null) {
+			return new ResponseContext()
+					.contentType(Util.getMediaType(request))
+					.entity(pet);
+		}
 
-        notifier.notify(new RuntimeException("Pets not found"));
-        return new ResponseContext().status(Response.Status.NOT_FOUND).entity("Pet not found");
-    }
+		notifier.notify(new RuntimeException("Pets not found"));
+		return new ResponseContext().status(Response.Status.NOT_FOUND).entity("Pet not found");
+	}
 
-    public ResponseContext updatePetWithForm(final RequestContext request, final Long petId, final String name, final String status) {
-        if (petId == null) {
-            notifier.notify(new RuntimeException("No petId provided"));
-            return new ResponseContext()
-                    .status(Response.Status.BAD_REQUEST)
-                    .entity("No Pet provided. Try again?");
-        }
+	public ResponseContext updatePetWithForm(final RequestContext request, final Long petId, final String name, final String status) {
+		if (petId == null) {
+			notifier.notify(new RuntimeException("No petId provided"));
+			return new ResponseContext()
+					.status(Response.Status.BAD_REQUEST)
+					.entity("No Pet provided. Try again?");
+		}
 
-        if (name == null) {
-            notifier.notify(new RuntimeException("No name provided"));
-            return new ResponseContext()
-                    .status(Response.Status.BAD_REQUEST)
-                    .entity("No Name provided. Try again?");
-        }
+		if (name == null) {
+			notifier.notify(new RuntimeException("No name provided"));
+			return new ResponseContext()
+					.status(Response.Status.BAD_REQUEST)
+					.entity("No Name provided. Try again?");
+		}
 
-        final MediaType outputType = Util.getMediaType(request);
-        final Pet existingPet = petData.getPetById(petId);
+		final MediaType outputType = Util.getMediaType(request);
+		final Pet existingPet = petData.getPetById(petId);
 
-        if (existingPet == null) {
-            notifier.notify(new RuntimeException("No pet provided"));
-            return new ResponseContext().status(Response.Status.NOT_FOUND).entity("Pet not found");
-        }
+		if (existingPet == null) {
+			notifier.notify(new RuntimeException("No pet provided"));
+			return new ResponseContext().status(Response.Status.NOT_FOUND).entity("Pet not found");
+		}
 
-        petData.deletePetById(existingPet.getId());
-        existingPet.setName(name);
-        existingPet.setStatus(status);
-        petData.addPet(existingPet);
+		petData.deletePetById(existingPet.getId());
+		existingPet.setName(name);
+		existingPet.setStatus(status);
+		petData.addPet(existingPet);
 
-        return new ResponseContext()
-                .contentType(outputType)
-                .entity(existingPet);
-    }
+		return new ResponseContext()
+				.contentType(outputType)
+				.entity(existingPet);
+	}
 
-    public ResponseContext deletePet(final RequestContext request, final String apiKey, final Long petId) {
-        if (petId == null) {
-            notifier.notify(new RuntimeException("No petId provided"));
-            return new ResponseContext()
-                    .status(Response.Status.BAD_REQUEST)
-                    .entity("No petId provided. Try again?");
-        }
+	public ResponseContext deletePet(final RequestContext request, final String apiKey, final Long petId) {
+		if (petId == null) {
+			notifier.notify(new RuntimeException("No petId provided"));
+			return new ResponseContext()
+					.status(Response.Status.BAD_REQUEST)
+					.entity("No petId provided. Try again?");
+		}
 
-        petData.deletePetById(petId);
+		petData.deletePetById(petId);
 
-        final MediaType outputType = Util.getMediaType(request);
+		final MediaType outputType = Util.getMediaType(request);
 
-        final Pet pet = petData.getPetById(petId);
+		final Pet pet = petData.getPetById(petId);
 
-        if (null == pet) {
-            return new ResponseContext()
-                    .contentType(outputType)
-                    .entity("Pet deleted");
-        } else {
-            notifier.notify(new RuntimeException("Pet couldn't be deleted"));
-            return new ResponseContext().status(Response.Status.NOT_MODIFIED).entity("Pet couldn't be deleted.");
-        }
+		if (null == pet) {
+			return new ResponseContext()
+					.contentType(outputType)
+					.entity("Pet deleted");
+		} else {
+			notifier.notify(new RuntimeException("Pet couldn't be deleted"));
+			return new ResponseContext().status(Response.Status.NOT_MODIFIED).entity("Pet couldn't be deleted.");
+		}
 
-    }
+	}
 
-    public ResponseContext uploadFile(final RequestContext request, final Long petId, final String apiKey, final File file) {
-        if (petId == null) {
-            notifier.notify(new RuntimeException("No petId provided"));
-            return new ResponseContext()
-                    .status(Response.Status.BAD_REQUEST)
-                    .entity("No petId provided. Try again?");
-        }
+	public ResponseContext uploadFile(final RequestContext request, final Long petId, final String apiKey, final File file) {
+		if (petId == null) {
+			notifier.notify(new RuntimeException("No petId provided"));
+			return new ResponseContext()
+					.status(Response.Status.BAD_REQUEST)
+					.entity("No petId provided. Try again?");
+		}
 
-        if (file == null) {
-            notifier.notify(new RuntimeException("No file provided"));
-            return new ResponseContext().status(Response.Status.BAD_REQUEST).entity("No file uploaded");
-        }
+		if (file == null) {
+			notifier.notify(new RuntimeException("No file provided"));
+			return new ResponseContext().status(Response.Status.BAD_REQUEST).entity("No file uploaded");
+		}
 
-        final Pet existingPet = petData.getPetById(petId);
-        if (existingPet == null) {
-            notifier.notify(new RuntimeException("No pet provided"));
-            return new ResponseContext().status(Response.Status.NOT_FOUND).entity("Pet not found");
-        }
+		final Pet existingPet = petData.getPetById(petId);
+		if (existingPet == null) {
+			notifier.notify(new RuntimeException("No pet provided"));
+			return new ResponseContext().status(Response.Status.NOT_FOUND).entity("Pet not found");
+		}
 
-        existingPet.getPhotoUrls().add(file.getAbsolutePath());
-        petData.deletePetById(existingPet.getId());
-        petData.addPet(existingPet);
+		existingPet.getPhotoUrls().add(file.getAbsolutePath());
+		petData.deletePetById(existingPet.getId());
+		petData.addPet(existingPet);
 
-        final Pet pet = petData.getPetById(petId);
+		final Pet pet = petData.getPetById(petId);
 
-        if (null != pet) {
-            return new ResponseContext()
-                    .contentType(Util.getMediaType(request))
-                    .entity(pet);
-        } else {
-            notifier.notify(new RuntimeException("Pet couldn't be updated"));
-            return new ResponseContext().status(Response.Status.NOT_MODIFIED).entity("Pet couldn't be updated.");
-        }
-    }
+		if (null != pet) {
+			return new ResponseContext()
+					.contentType(Util.getMediaType(request))
+					.entity(pet);
+		} else {
+			notifier.notify(new RuntimeException("Pet couldn't be updated"));
+			return new ResponseContext().status(Response.Status.NOT_MODIFIED).entity("Pet couldn't be updated.");
+		}
+	}
 
-    public ResponseContext addPet(final RequestContext request, final Pet pet) {
-        if (pet == null) {
-            notifier.notify(new RuntimeException("No pet provided"));
-            return new ResponseContext()
-                    .status(Response.Status.BAD_REQUEST)
-                    .entity("No Pet provided. Try again?");
-        }
+	public ResponseContext addPet(final RequestContext request, final Pet pet) {
+		if (pet == null) {
+			notifier.notify(new RuntimeException("No pet provided"));
+			return new ResponseContext()
+					.status(Response.Status.BAD_REQUEST)
+					.entity("No Pet provided. Try again?");
+		}
 
-        petData.addPet(pet);
+		petData.addPet(pet);
 
-        return new ResponseContext()
-                .contentType(Util.getMediaType(request))
-                .entity(pet);
-    }
+		return new ResponseContext()
+				.contentType(Util.getMediaType(request))
+				.entity(pet);
+	}
 
-    public ResponseContext addPet(final RequestContext request, final Long id, final String name, final Category category,
-                                  final List<String> urls, final List<Tag> tags, final String status) {
-        final Pet pet = PetData.createPet(id, category, name, urls, tags, status);
-        return addPet(request, pet);
-    }
+	public ResponseContext addPet(final RequestContext request, final Long id, final String name, final Category category,
+								  final List<String> urls, final List<Tag> tags, final String status) {
+		final Pet pet = PetData.createPet(id, category, name, urls, tags, status);
+		return addPet(request, pet);
+	}
 
-    public ResponseContext updatePet(final RequestContext request, final Pet pet) {
-        if (pet == null) {
-            notifier.notify(new RuntimeException("No pet provided"));
-            return new ResponseContext()
-                    .status(Response.Status.BAD_REQUEST)
-                    .entity("No Pet provided. Try again?");
-        }
+	public ResponseContext updatePet(final RequestContext request, final Pet pet) {
+		if (pet == null) {
+			notifier.notify(new RuntimeException("No pet provided"));
+			return new ResponseContext()
+					.status(Response.Status.BAD_REQUEST)
+					.entity("No Pet provided. Try again?");
+		}
 
-        final Pet existingPet = petData.getPetById(pet.getId());
-        if (existingPet == null) {
-            notifier.notify(new RuntimeException("No pet provided"));
-            return new ResponseContext().status(Response.Status.NOT_FOUND).entity("Pet not found");
-        }
+		final Pet existingPet = petData.getPetById(pet.getId());
+		if (existingPet == null) {
+			notifier.notify(new RuntimeException("No pet provided"));
+			return new ResponseContext().status(Response.Status.NOT_FOUND).entity("Pet not found");
+		}
 
-        petData.deletePetById(existingPet.getId());
-        petData.addPet(pet);
+		petData.deletePetById(existingPet.getId());
+		petData.addPet(pet);
 
-        return new ResponseContext()
-                .contentType(Util.getMediaType(request))
-                .entity(pet);
-    }
+		return new ResponseContext()
+				.contentType(Util.getMediaType(request))
+				.entity(pet);
+	}
 
-    public ResponseContext updatePet(final RequestContext request, final Long id, final String name, final Category category,
-                                  final List<String> urls, final List<Tag> tags, final String status) {
-        final Pet pet = PetData.createPet(id, category, name, urls, tags, status);
-        return updatePet(request, pet);
-    }
+	public ResponseContext updatePet(final RequestContext request, final Long id, final String name, final Category category,
+								  final List<String> urls, final List<Tag> tags, final String status) {
+		final Pet pet = PetData.createPet(id, category, name, urls, tags, status);
+		return updatePet(request, pet);
+	}
 
-    public ResponseContext findPetsByTags(final RequestContext request, final List<String> tags) {
-        if (tags == null || tags.size() == 0) {
-            notifier.notify(new RuntimeException("No tags provided"));
-            return new ResponseContext()
-                    .status(Response.Status.BAD_REQUEST)
-                    .entity("No tags provided. Try again?");
-        }
+	public ResponseContext findPetsByTags(final RequestContext request, final List<String> tags) {
+		if (tags == null || tags.size() == 0) {
+			notifier.notify(new RuntimeException("No tags provided"));
+			return new ResponseContext()
+					.status(Response.Status.BAD_REQUEST)
+					.entity("No tags provided. Try again?");
+		}
 
-        final List<Pet> petByTags = petData.findPetByTags(tags);
+		final List<Pet> petByTags = petData.findPetByTags(tags);
 
-        return new ResponseContext()
-                .contentType(Util.getMediaType(request))
-                .entity(petByTags);
-    }
+		return new ResponseContext()
+				.contentType(Util.getMediaType(request))
+				.entity(petByTags);
+	}
     
 }
 
